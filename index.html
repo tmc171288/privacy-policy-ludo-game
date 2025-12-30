@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Ludo Game – Ludo game having single player and multiplayer modes.
+    </title>
+    <meta
+      name="description"
+      content="Ludo game having single player and multiplayer modes. Ludo Game brings a wild animal-inspired style full of color and energy."
+    />
+    <meta
+      property="og:title"
+      content="Ludo Game – Ludo game having single player and multiplayer modes."
+    />
+    <meta
+      property="og:description"
+      content="Ludo game having single player and multiplayer modes. Ludo Game brings a wild animal-inspired style full of color and energy."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <!-- Bebas Neue + Inter -->
+    <link rel="stylesheet" href="main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <nav>
+      <!-- Nav Links -->
+      <a href="index.html">Home</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+    </nav>
+    <div class="container">
+      <div class="content-wrapper">
+        <div class="app-showcase">
+          <div class="carousel">
+            <img
+              src="assets/dragon.png"
+              alt="Dragon"
+              class="carousel-img active"
+              data-name="Dragon"
+            />
+            <img
+              src="assets/snake.png"
+              alt="Snake"
+              class="carousel-img"
+              data-name="Snake"
+            />
+            <img
+              src="assets/sea.png"
+              alt="Sea Turtle"
+              class="carousel-img"
+              data-name="Sea Turtle"
+            />
+            <img
+              src="assets/lion.png"
+              alt="Lion"
+              class="carousel-img"
+              data-name="Lion"
+            />
+          </div>
+          <div class="carousel-label">
+            <span id="current-animal">Dragon</span>
+          </div>
+        </div>
+        <div class="content">
+          <h1>Ludo Game</h1>
+          <p class="subtitle">
+            Ludo Game features a nature-inspired style with four animals:
+            Dragon, Sea Turtle, Snake, and Lion.
+          </p>
+
+          <div class="download-buttons">
+            <a
+              href="https://play.google.com/store/apps"
+              class="download-btn app-store"
+              aria-label="Download on App Store"
+            >
+              <svg viewBox="0 0 512 512" fill="currentColor">
+                <path
+                  d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"
+                />
+              </svg>
+              <span>Google Play Store</span>
+            </a>
+          </div>
+
+          <p class="footer-note">
+            Created with ❤️ by
+            <a href="https://starlit-pony-c028e3.netlify.app/">CaldwellreecE</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Carousel auto-rotation
+      let currentSlide = 0;
+      const slides = document.querySelectorAll(".carousel-img");
+      const totalSlides = slides.length;
+      const animalLabel = document.getElementById("current-animal");
+
+      function showSlide(index) {
+        slides.forEach((slide, i) => {
+          slide.classList.remove("active");
+          if (i === index) {
+            slide.classList.add("active");
+            // Update label text
+            animalLabel.textContent = slide.getAttribute("data-name");
+          }
+        });
+      }
+
+      function nextSlide() {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        showSlide(currentSlide);
+      }
+
+      // Auto-rotate every 2 seconds
+      setInterval(nextSlide, 2000);
+    </script>
+  </body>
+</html>

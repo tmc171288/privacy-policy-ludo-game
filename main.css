@@ -1,0 +1,443 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: linear-gradient(to bottom, #09f06190, #f5d10590, #f10c1f90, #053ffd90);
+  --bg-secondary: #2a2a2a;
+  --text-primary: #ffffff;
+  --text-secondary: #e0e0e0;
+  --text-tertiary: #031472;
+  --accent: #404040;
+  --button-primary: #333333;
+  --button-primary-hover: #404040;
+  --border: #404040;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle background pattern */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+      circle at 20% 80%,
+      rgba(64, 64, 64, 0.1) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(64, 64, 64, 0.1) 0%,
+      transparent 50%
+    );
+  z-index: 1;
+  pointer-events: none;
+}
+
+nav {
+  background-color: #232024ab;
+  padding: 20px;
+  text-align: right;
+  position: relative;
+  /* position: fixed; */
+  margin: 0 auto;
+  max-width: 1200px;
+}
+
+/* Navigation Link Style */
+nav a {
+  margin: 10px;
+  color: #c7c1c1;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: #f5f0f0;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.content-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  align-items: center;
+}
+
+.app-showcase {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
+.carousel {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  height: 460px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.carousel-img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+  pointer-events: none;
+}
+
+.carousel-img.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.carousel-label {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  letter-spacing: 0.1em;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  background: rgba(241, 235, 241, 0.6);
+  padding: 0.75rem 2rem;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(138, 99, 140, 0.8);
+  display: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+#current-animal {
+  display: inline-block;
+  transition: opacity 0.3s ease;
+}
+
+.app-showcase::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.03) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.app-demo-img {
+  width: 100%;
+  max-width: 460px;
+  object-fit: contain;
+  filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.3));
+  animation: float 6s ease-in-out infinite;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 30px;
+}
+
+.app-demo-img:hover {
+  transform: translateY(-5px) scale(1.02);
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.4));
+}
+
+.content {
+  animation: fadeIn 0.8s ease-out;
+}
+
+.logo {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  background: var(--text-primary);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 24px;
+  color: var(--bg);
+  font-weight: bold;
+}
+
+.logo:hover {
+  transform: scale(1.1);
+  transition: transform 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+h1 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(3.5rem, 6vw, 5rem);
+  letter-spacing: 0.05em;
+  line-height: 1;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+  opacity: 0;
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+}
+
+.subtitle {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  letter-spacing: 0.02em;
+  color: var(--text-tertiary);
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+}
+
+.download-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 4rem;
+  opacity: 0;
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
+}
+
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 32px;
+  border-radius: 100px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* App Store - Dark theme */
+.download-btn.app-store {
+  background: var(--button-primary);
+  color: var(--text-primary);
+  border: 2px solid var(--border);
+}
+
+.download-btn.app-store::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.download-btn.app-store:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.download-btn.app-store:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  background: var(--button-primary-hover);
+  border-color: var(--text-tertiary);
+}
+
+/* Google Play - Dark theme */
+.download-btn.play-store {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.download-btn.play-store:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.download-btn svg {
+  width: 20px;
+  height: 20px;
+  z-index: 1;
+}
+
+.download-btn span {
+  z-index: 1;
+}
+
+.footer-note {
+  color: var(--text-tertiary);
+  font-size: 0.875rem;
+  opacity: 0;
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+}
+
+.footer-note a {
+  color: #025802;
+  text-decoration: none;
+}
+
+.footer-note a:hover {
+  color: #02fa02;
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .container {
+    min-height: 100vh;
+    align-items: center;
+    padding: 0 1.5rem 2rem;
+    padding-top: 2rem;
+  }
+
+  .content-wrapper {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    text-align: center;
+  }
+
+  .app-showcase {
+    order: 1;
+    margin-bottom: 0;
+    padding: 0;
+    width: 100%;
+  }
+
+  .carousel-label {
+    display: inline-block;
+  }
+
+  .content {
+    order: 2;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .logo {
+    margin: 0 auto 2rem;
+  }
+
+  .download-buttons {
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 3rem;
+  }
+
+  h1 {
+    margin-bottom: 1.5rem;
+  }
+
+  .subtitle {
+    margin-bottom: 2.5rem;
+  }
+
+  .carousel {
+    max-width: 350px;
+    width: 100%;
+    height: 350px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 1rem 1.5rem;
+    padding-top: 1.5rem;
+  }
+
+  .content-wrapper {
+    gap: 2.5rem;
+  }
+
+  .app-showcase {
+    padding: 0;
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .subtitle {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .carousel {
+    max-width: 280px;
+    width: 100%;
+    height: 280px;
+  }
+
+  .logo {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+  }
+}
